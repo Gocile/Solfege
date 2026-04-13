@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>唱名&数字 互转练习</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-card">
+    <!-- 设置区域 -->
+    <div class="theme-settings">
+        <button id="paletteBtn" class="theme-toggle-btn" title="主题设置">🎨</button>
+        <div id="themePopover" class="theme-popover">
+            <div class="popover-item" style="margin-bottom: 4px; justify-content: center;">
+                <div class="preset-colors">
+                    <div class="preset-dot" data-slot="1" style="--bg:#f9f7f3; --ui:#dccbbc;" title="槽位 1"></div>
+                    <div class="preset-dot" data-slot="2" style="--bg:#f8f9fa; --ui:#c5d1d6;" title="槽位 2"></div>
+                    <div class="preset-dot" data-slot="3" style="--bg:#fdfbf7; --ui:#d4cdc4;" title="槽位 3"></div>
+                    <div class="preset-dot" data-slot="4" style="--bg:#fbf6f6; --ui:#d9b8b8;" title="槽位 4"></div>
+                    <div class="preset-dot" data-slot="5" style="--bg:#f5f8f5; --ui:#bacabf;" title="槽位 5"></div>
+                </div>
+            </div>
+            <div class="popover-item">
+                <span>背景色</span>
+                <div class="color-picker-wrapper" title="自定义背景色">
+                    <input type="color" id="bgPicker" class="theme-color-picker" value="#f9f7f3">
+                </div>
+            </div>
+            <div class="popover-item">
+                <span>UI色</span>
+                <div class="color-picker-wrapper" title="自定义主题色">
+                    <input type="color" id="themePicker" class="theme-color-picker" value="#dccbbc">
+                </div>
+            </div>
+            <div class="popover-item" style="justify-content: center; margin-top: 8px; border-top: 1px dashed var(--border-dashed); padding-top: 16px;">
+                <button id="resetThemeBtn" class="theme-toggle-btn" title="重置颜色" style="font-size: 0.95rem; color: var(--text-muted); text-decoration: underline; padding: 4px;">重置所有预设</button>
+            </div>
+        </div>
+    </div>
+
+    <h1>唱名练习 <span id="siTiToggle" title="点击切换 7 (si / ti)">do re mi</span></h1>
+
+    <!-- 主页面板 -->
+    <div id="homePanel" class="home-panel panel">
+        <div class="count-selector" style="flex-wrap: wrap; gap: 24px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <label for="questionCount">总题数</label>
+                <input type="number" id="questionCount" min="1" max="100" value="20" step="1">
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <label for="groupSeparator">单元题数</label>
+                <input type="number" id="groupSeparator" min="1" max="100" value="5" step="1">
+            </div>
+        </div>
+        <div class="home-buttons">
+            <button class="btn primary" id="numToSolfaBtn">数字转唱名</button>
+            <button class="btn primary" id="solfaToNumBtn">唱名转数字</button>
+        </div>
+    </div>
+
+    <!-- 做题面板 -->
+    <div id="quizPanel" class="quiz-panel panel">
+        <div class="quiz-header">
+            <div class="quiz-title" id="quizModeTitle">数字 → 唱名</div>
+            <div class="quiz-meta" id="quizCountLabel">共 20 题</div>
+        </div>
+
+        <!-- 题目列表容器 -->
+        <div id="questionsContainer" class="questions-container">
+            <!-- 动态渲染题目 -->
+        </div>
+
+        <!-- 操作栏 -->
+        <div class="action-bar">
+            <button class="action-btn" id="submitQuizBtn">提交 · 看结果</button>
+            <button class="action-btn" id="regenerateBtn">重新生成</button>
+        </div>
+
+        <!-- 得分结果区 -->
+        <div id="scoreDisplay" class="score-area" style="display: none;"></div>
+        <div id="resultDetail" class="result-detail-block"></div>
+
+        <!-- 底部按钮 -->
+        <div class="flex-row" style="justify-content: center; align-items: center;">
+            <button class="action-btn back-home-btn" id="backHomeBtn">返回主页</button>
+        </div>
+    </div>
+</div>
+
+<!-- 自动消失弹窗 -->
+<div id="toast" class="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
